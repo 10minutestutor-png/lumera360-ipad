@@ -1,0 +1,1 @@
+V8: upload all files to existing repository. Class 9 has seven new concise revision modules (44 scenes) plus existing Solutions. Each new unit has a shared chapter-level interactive explorer, not a separate animation for every scene. Class 10/11 catalogs provisional; unavailable chapters marked planned. Existing module files preserved. English only. No live deployment performed.

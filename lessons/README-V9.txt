@@ -1,0 +1,1 @@
+Class 10 catalog verified against supplied SCERT 2025 textbooks. Five new concise revision modules with chapter-level illustrative models and quizzes. Existing Electrochemistry, Metals, Class 9 and Class 11 modules unchanged. Not exhaustive textbook lessons. Browser testing pending.

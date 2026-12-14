@@ -1,0 +1,1 @@
+Class XI: eight new revision modules based on supplied NCERT units, existing Redox preserved. Chapter-level calculators and quizzes, not exhaustive textbook animations. Class IX and X unchanged.

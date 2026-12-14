@@ -1,0 +1,2255 @@
+
+/* ==========================================
+   Lumera 360
+   CHEMISTRY STUDIO V2.0
+   PREMIUM CLASSROOM INTERFACE
+========================================== */
+
+:root {
+    --background: #080f1c;
+    --panel: #111d2e;
+    --panel-light: #1c2d43;
+    --border: #293c55;
+    --primary: #2563eb;
+    --accent: #38bdf8;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --success: #4ade80;
+    --danger: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+#appHeader {
+    min-height: 76px;
+    padding: 12px 24px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: clamp(18px, 2vw, 25px);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.brand-subtitle {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 6px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* ==========================================
+   GENERAL BUTTONS
+========================================== */
+
+button {
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 15px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s,
+                transform .2s;
+}
+
+button:hover {
+    background: #29435e;
+    border-color: var(--accent);
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+button:disabled {
+    cursor: default;
+    opacity: .55;
+}
+
+button.active,
+.primary-btn {
+    background: var(--primary);
+    border-color: #60a5fa;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   MAIN WORKSPACE
+========================================== */
+
+#workspace {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    overflow: hidden;
+}
+
+/* ==========================================
+   CHAPTER SIDEBAR
+========================================== */
+
+#sidebar {
+    width: 235px;
+    flex-shrink: 0;
+    min-height: 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chapter-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+}
+
+#sidebar h2 {
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    margin: 12px 0;
+}
+
+#topicSearch {
+    width: 100%;
+    padding: 10px;
+    border-radius: 7px;
+    background: var(--background);
+    color: white;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+}
+
+#topicList {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 3px;
+}
+
+#topicList button {
+    width: 100%;
+    flex-shrink: 0;
+    text-align: left;
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 11px;
+}
+
+#topicList button.active {
+    background: linear-gradient(
+        135deg, #2563eb, #1d4ed8
+    );
+    border-color: var(--accent);
+}
+
+.sidebar-footer {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    padding-top: 12px;
+    text-align: center;
+}
+
+/* ==========================================
+   TEACHING STAGE
+========================================== */
+
+#stage {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: radial-gradient(
+        ellipse at center,
+        #172b40 0%,
+        #0d1726 65%,
+        #090f1b 100%
+    );
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#sceneHeader {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 18px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid #ffffff0d;
+    flex-shrink: 0;
+}
+
+#sceneContainer {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#scene {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+}
+
+#scene > * {
+    flex-shrink: 0;
+}
+
+#scene h2 {
+    margin: 10px 0;
+    font-size: clamp(24px, 3vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+#scene h3 {
+    font-size: clamp(18px, 2vw, 25px);
+}
+
+#scene p {
+    color: #cbd5e1;
+    font-size: clamp(16px, 1.7vw, 23px);
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   CINEMATIC CHAPTER INTRODUCTION
+========================================== */
+
+.intro-screen {
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    animation: fadeIn 1.2s ease both;
+}
+
+.metal-title {
+    font-size: clamp(65px, 10vw, 150px);
+    font-weight: 1000;
+    letter-spacing: 7px;
+    line-height: 1.2;
+    margin: 10px 0;
+
+    background: linear-gradient(
+        175deg,
+        #f8fafc 5%,
+        #94a3b8 25%,
+        #475569 43%,
+        #ffffff 49%,
+        #e2e8f0 58%,
+        #64748b 80%,
+        #cbd5e1 100%
+    );
+
+    background-size: 200% 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(
+        0 10px 25px #38bdf820
+    );
+
+    animation:
+        titleEntrance 1.5s ease both,
+        metalShine 7s ease infinite;
+}
+
+.intro-subtitle,
+.subtitle {
+    letter-spacing: 3px;
+    color: #cbd5e1;
+}
+
+#beginBtn,
+.reveal-button {
+    padding: 14px 26px;
+    font-size: 17px;
+    background: linear-gradient(
+        135deg, #0284c7, #075985
+    );
+    border-color: #38bdf855;
+}
+
+/* ==========================================
+   DEFINITIONS AND REVEAL CARDS
+========================================== */
+
+.definition {
+    width: 100%;
+    max-width: 1000px;
+    padding: 20px 24px;
+    border: 1px solid #38bdf844;
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    background: #172b40;
+    color: var(--text);
+    font-size: clamp(18px, 2vw, 28px);
+    line-height: 1.6;
+    text-align: left;
+    animation: fadeIn .5s ease both;
+}
+
+.definition strong {
+    color: var(--accent);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.points-list {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.point-card {
+    background: #17283d;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 9px;
+    padding: 15px 20px;
+    font-size: clamp(17px, 1.8vw, 24px);
+    text-align: left;
+    line-height: 1.6;
+    animation: slideIn .4s ease both;
+}
+
+/* ==========================================
+   CHEMICAL EQUATIONS
+========================================== */
+
+.equation {
+    width: 100%;
+    max-width: 1000px;
+    padding: 20px;
+    background: #0b1727;
+    border: 1px solid #4ade8055;
+    border-radius: 12px;
+    color: #86efac;
+    font-size: clamp(20px, 2.5vw, 35px);
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    animation: fadeIn .6s ease both;
+}
+
+.equation-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ==========================================
+   MINERAL SPECIMENS
+========================================== */
+
+.mineral-grid,
+.card-grid {
+    width: 100%;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+}
+
+.mineral-card,
+.content-card {
+    background: linear-gradient(
+        145deg, #20334a, #101c2d
+    );
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px 12px;
+    transition: .25s ease;
+}
+
+.mineral-card {
+    cursor: pointer;
+}
+
+.mineral-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.mineral-card h3 {
+    margin: 12px 0 6px;
+}
+
+.mineral-card small {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.mineral-card.correct {
+    border: 2px solid var(--success);
+    background: #123524;
+}
+
+.mineral-card.incorrect {
+    border: 2px solid #f59e0b;
+    background: #362a17;
+}
+
+.rock {
+    width: 110px;
+    height: 100px;
+    margin: 10px auto;
+    clip-path: polygon(
+        15% 22%, 45% 0%, 80% 10%,
+        100% 45%, 86% 85%,
+        50% 100%, 8% 75%, 0% 40%
+    );
+    filter: drop-shadow(0 10px 10px #0006);
+}
+
+.clay {
+    background: linear-gradient(
+        135deg, #e7d7bb, #a18b70, #5e4936
+    );
+}
+
+.bauxite {
+    background: radial-gradient(
+        circle at 30% 30%,
+        #d69b72, #a34f2d, #54291c
+    );
+}
+
+.cryolite {
+    background: linear-gradient(
+        135deg, #ffffff, #cbd5e1, #64748b
+    );
+}
+
+/* ==========================================
+   TABLES
+========================================== */
+
+.table-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+#scene table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #111d2e;
+    font-size: clamp(14px, 1.6vw, 21px);
+}
+
+#scene th {
+    background: #1e40af;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+#scene td {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+#scene tr:nth-child(even) {
+    background: #17283d;
+}
+
+#scene tr:hover {
+    background: #223b54;
+}
+
+/* ==========================================
+   REACTIVITY SERIES
+========================================== */
+
+.reactivity-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.reactivity-group {
+    padding: 20px;
+    background: #17283d;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.metal-symbol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 5px;
+    border: 1px solid #38bdf866;
+    background: #1e3a5f;
+    border-radius: 8px;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   ANIMATION AREA
+========================================== */
+
+.animation-panel {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #091423;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.animation-panel svg {
+    display: block;
+    max-width: 100%;
+}
+
+.animation-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.paused,
+.paused * {
+    animation-play-state: paused !important;
+}
+
+/* ==========================================
+   HANDWRITING CANVAS
+========================================== */
+
+#inkCanvas,
+#drawingCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+    pointer-events: none;
+    touch-action: none;
+}
+
+#inkCanvas.drawing,
+#drawingCanvas.drawing {
+    pointer-events: auto;
+    cursor: crosshair;
+}
+
+/* ==========================================
+   LASER POINTER
+========================================== */
+
+#laserPointer {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #ff3030;
+    border-radius: 50%;
+    box-shadow:
+        0 0 10px #ff0000,
+        0 0 25px #ff0000,
+        0 0 40px #ff4444;
+    transform: translate(-50%, -50%);
+    z-index: 30;
+    pointer-events: none;
+    display: none;
+}
+
+/* ==========================================
+   TEACHER TOOLBAR
+========================================== */
+
+#toolbar {
+    width: 145px;
+    flex-shrink: 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.tool-heading {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-align: center;
+    padding: 5px 0;
+}
+
+#toolbar button {
+    width: 100%;
+    flex-shrink: 0;
+    min-height: 31px;
+    padding: 7px 5px;
+    font-size: 12px;
+}
+
+#toolbar label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+#penColor {
+    width: 100%;
+    height: 30px;
+    min-height: 30px;
+    flex-shrink: 0;
+    padding: 2px;
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.colour-palette {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    padding: 3px;
+}
+
+#toolbar .colour-dot {
+    width: 100%;
+    height: 23px;
+    min-height: 23px;
+    padding: 0;
+    border-radius: 6px;
+    border: 2px solid #ffffff30;
+}
+
+#toolbar .colour-dot:hover {
+    border-color: white;
+}
+
+#penWidth {
+    width: 100%;
+    min-height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+}
+
+.tool-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0;
+    flex-shrink: 0;
+}
+
+#restoreBtn {
+    display: none;
+}
+
+/* ==========================================
+   BLANK WHITEBOARD
+========================================== */
+
+.blank-board #stage {
+    background: #101820;
+}
+
+.blank-board #sceneHeader {
+    opacity: .5;
+}
+
+.blank-board #blankBtn {
+    display: none;
+}
+
+.blank-board #restoreBtn {
+    display: block;
+}
+
+/* ==========================================
+   BOTTOM CONTROL BAR
+========================================== */
+
+#controlBar {
+    min-height: 60px;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 8px 15px;
+    flex-shrink: 0;
+}
+
+.navigation-controls {
+    display: flex;
+    gap: 7px;
+}
+
+.speed-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+#animationSpeed {
+    padding: 8px;
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 6px;
+}
+
+.scene-counter {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: bold;
+    min-width: 65px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+#sceneNumber {
+    color: var(--accent);
+}
+
+#progressTrack {
+    height: 4px;
+    background: #1e293b;
+    flex-shrink: 0;
+}
+
+#lessonProgress {
+    width: 3.125%;
+    height: 100%;
+    background: linear-gradient(
+        90deg, #2563eb, #38bdf8
+    );
+    transition: width .4s ease;
+}
+
+/* ==========================================
+   CLASSROOM AND COLLAPSED MODES
+========================================== */
+
+body.sidebar-hidden #sidebar,
+#workspace.sidebar-hidden #sidebar {
+    display: none;
+}
+
+body.classroom-mode #sidebar,
+#workspace.classroom-mode #sidebar {
+    display: none;
+}
+
+body.classroom-mode #appHeader {
+    min-height: 55px;
+    padding: 7px 20px;
+}
+
+body.classroom-mode #scene {
+    padding: 20px;
+}
+
+body.classroom-mode #stage {
+    border-color: #38bdf844;
+}
+
+/* ==========================================
+   QUIZ
+========================================== */
+
+#quizPanel {
+    margin: auto 0;
+}
+
+.quiz-option {
+    transition: background .2s,
+                border-color .2s;
+}
+
+.quiz-option:disabled {
+    opacity: 1;
+}
+
+#quizFeedback {
+    animation: fadeIn .3s ease both;
+}
+
+/* ==========================================
+   SCROLLBARS
+========================================== */
+
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes titleEntrance {
+    from {
+        opacity: 0;
+        transform: scale(.85);
+        letter-spacing: 18px;
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        letter-spacing: 7px;
+    }
+}
+
+@keyframes metalShine {
+    0%, 100% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1100px) {
+
+    #sidebar {
+        width: 190px;
+        padding: 10px;
+    }
+
+    #toolbar {
+        width: 120px;
+    }
+
+    #scene {
+        padding: 18px;
+    }
+
+    #appHeader {
+        padding: 10px 15px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    #appHeader {
+        flex-wrap: wrap;
+        min-height: auto;
+        padding: 10px;
+    }
+
+    .brand h1 {
+        font-size: 17px;
+    }
+
+    .brand-subtitle {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .header-actions {
+        width: 100%;
+    }
+
+    .header-actions button {
+        flex: 1;
+        font-size: 10px;
+        padding: 8px 4px;
+    }
+
+    #workspace {
+        padding: 5px;
+        gap: 5px;
+    }
+
+    #sidebar {
+        position: absolute;
+        top: 115px;
+        bottom: 100px;
+        left: 5px;
+        width: min(260px, 80vw);
+        z-index: 50;
+        box-shadow: 0 10px 40px #0008;
+    }
+
+    #toolbar {
+        width: 76px;
+        padding: 5px;
+    }
+
+    #toolbar button {
+        font-size: 10px;
+    }
+
+    .tool-heading {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    #scene {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .metal-title {
+        font-size: clamp(35px, 10vw, 70px);
+        letter-spacing: 2px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    #controlBar {
+        gap: 5px;
+        padding: 6px;
+    }
+
+    #controlBar button {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .navigation-controls {
+        gap: 4px;
+    }
+
+    .definition {
+        padding: 12px;
+        font-size: 17px;
+    }
+
+    .mineral-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ==========================================
+   Lumera 360 CHEMISTRY STUDIO V3.0
+   SCREEN OPTIMISATION UPDATE
+========================================== */
+
+html {
+    height: 100%;
+}
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* COMPACT HEADER */
+
+#appHeader {
+    min-height: 58px;
+    padding: 8px 18px;
+}
+
+.brand h1 {
+    font-size: clamp(17px, 2vw, 23px);
+}
+
+.brand-subtitle {
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+.header-actions button {
+    padding: 9px 12px;
+}
+
+/* MAXIMUM TEACHING SPACE */
+
+#workspace {
+    padding: 7px;
+    gap: 7px;
+}
+
+#stage {
+    border-radius: 12px;
+}
+
+#sceneHeader {
+    padding: 8px 14px;
+    font-size: 10px;
+}
+
+#scene {
+    padding: 14px 20px;
+    gap: 12px;
+    overscroll-behavior: contain;
+}
+
+#scene h2 {
+    font-size: clamp(22px, 2.8vw, 38px);
+    margin: 4px 0;
+}
+
+#scene h3 {
+    margin: 6px 0;
+}
+
+#scene p {
+    font-size: clamp(15px, 1.5vw, 21px);
+    line-height: 1.5;
+}
+
+/* INTRODUCTION SCREEN FIX */
+
+.intro-screen {
+    min-height: 0;
+    flex: 1 0 auto;
+    width: 100%;
+    justify-content: center;
+    gap: clamp(8px, 2vh, 20px);
+    padding: 10px;
+}
+
+.metal-title {
+    font-size: clamp(
+        42px,
+        min(9vw, 17vh),
+        120px
+    );
+
+    line-height: 1.1;
+    letter-spacing: 4px;
+    margin: 8px 0;
+}
+
+.intro-subtitle {
+    font-size: clamp(15px, 2vw, 24px) !important;
+    letter-spacing: 2px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+}
+
+#beginBtn {
+    padding: 12px 22px;
+    font-size: 15px;
+}
+
+/* CHAPTER NAVIGATION */
+
+#sidebar {
+    width: 210px;
+    padding: 11px;
+}
+
+#sidebar h2 {
+    font-size: 20px;
+    margin: 8px 0;
+}
+
+#topicSearch {
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+#topicList {
+    gap: 5px;
+}
+
+#topicList button {
+    padding: 9px 10px;
+    font-size: 12px;
+}
+
+/* COMPACT TEACHING TOOLBAR */
+
+#toolbar {
+    width: 118px;
+    padding: 6px;
+    gap: 4px;
+    border-radius: 10px;
+}
+
+.tool-heading {
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 3px 0;
+}
+
+#toolbar button {
+    min-height: 27px;
+    padding: 5px 3px;
+    font-size: 11px;
+    border-radius: 6px;
+}
+
+#toolbar label {
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+#penColor {
+    height: 24px;
+    min-height: 24px;
+}
+
+.colour-palette {
+    gap: 4px;
+    padding: 2px;
+}
+
+#toolbar .colour-dot {
+    height: 20px;
+    min-height: 20px;
+}
+
+#penWidth {
+    margin: 3px 0;
+    min-height: 15px;
+}
+
+.tool-divider {
+    margin: 2px 0;
+}
+
+/* ANIMATION DISPLAY */
+
+.animation-panel {
+    width: 100%;
+    max-width: 1150px;
+    padding: 8px;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.animation-panel svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 42vh;
+    max-height: 42dvh;
+    object-fit: contain;
+    margin: auto;
+}
+
+.animation-panel img,
+.animation-panel video {
+    max-width: 100%;
+    max-height: 42vh;
+    max-height: 42dvh;
+    object-fit: contain;
+}
+
+/* DEFINITIONS AND EQUATIONS */
+
+.definition {
+    padding: 12px 16px;
+    font-size: clamp(16px, 1.8vw, 24px);
+    line-height: 1.5;
+}
+
+.point-card {
+    padding: 10px 15px;
+    font-size: clamp(15px, 1.6vw, 22px);
+    line-height: 1.5;
+}
+
+.points-list {
+    gap: 7px;
+}
+
+.equation {
+    padding: 12px;
+    font-size: clamp(18px, 2.3vw, 30px);
+}
+
+.reveal-button {
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+/* MINERAL CARDS */
+
+.mineral-grid,
+.card-grid {
+    gap: 10px;
+}
+
+.mineral-card,
+.content-card {
+    padding: 12px 8px;
+}
+
+.rock {
+    width: 90px;
+    height: 80px;
+    margin: 6px auto;
+}
+
+/* COMPACT BOTTOM CONTROLS */
+
+#controlBar {
+    min-height: 48px;
+    padding: 5px 10px;
+    gap: 8px;
+}
+
+#controlBar button {
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+#animationSpeed {
+    padding: 6px;
+}
+
+.navigation-controls {
+    gap: 5px;
+}
+
+#progressTrack {
+    height: 3px;
+}
+
+/* CLASSROOM MODE */
+
+body.classroom-mode #appHeader {
+    min-height: 50px;
+    padding: 6px 15px;
+}
+
+body.classroom-mode #scene {
+    padding: 12px 18px;
+}
+
+body.classroom-mode .animation-panel svg {
+    max-height: 46vh;
+    max-height: 46dvh;
+}
+
+/* TABLET LANDSCAPE */
+
+@media (max-width: 1100px) {
+
+    #sidebar {
+        width: 180px;
+    }
+
+    #toolbar {
+        width: 100px;
+    }
+
+    #scene {
+        padding: 10px;
+    }
+
+    .definition {
+        font-size: 18px;
+    }
+
+    .header-actions button {
+        font-size: 11px;
+    }
+}
+
+/* SHORT SCREENS */
+
+@media (max-height: 750px) {
+
+    #appHeader {
+        min-height: 50px;
+        padding: 6px 15px;
+    }
+
+    #scene {
+        gap: 8px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    #toolbar {
+        gap: 3px;
+    }
+
+    #toolbar button {
+        min-height: 25px;
+        padding: 4px 2px;
+    }
+
+    .metal-title {
+        font-size: clamp(
+            40px,
+            min(8vw, 15vh),
+            105px
+        );
+    }
+
+    .animation-panel svg {
+        max-height: 36vh;
+        max-height: 36dvh;
+    }
+
+    body.classroom-mode .animation-panel svg {
+        max-height: 40vh;
+        max-height: 40dvh;
+    }
+
+    #controlBar {
+        min-height: 44px;
+    }
+}
+
+/* TABLET PORTRAIT AND MOBILE */
+
+@media (max-width: 760px) {
+
+    #appHeader {
+        padding: 8px;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .brand h1 {
+        font-size: 16px;
+    }
+
+    .brand-subtitle {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .header-actions {
+        width: 100%;
+        gap: 4px;
+    }
+
+    .header-actions button {
+        flex: 1;
+        padding: 8px 3px;
+        font-size: 10px;
+    }
+
+    #workspace {
+        padding: 4px;
+        gap: 4px;
+    }
+
+    #sidebar {
+        width: min(240px, 80vw);
+        top: 105px;
+        bottom: 85px;
+    }
+
+    #toolbar {
+        width: 74px;
+        padding: 4px;
+        gap: 4px;
+    }
+
+    #toolbar button {
+        min-height: 32px;
+        font-size: 10px;
+    }
+
+    #scene {
+        padding: 9px;
+        gap: 10px;
+    }
+
+    #sceneHeader {
+        padding: 6px;
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .metal-title {
+        font-size: clamp(28px, 9vw, 65px);
+        letter-spacing: 1px;
+    }
+
+    .intro-screen {
+        gap: 12px;
+    }
+
+    .intro-subtitle {
+        font-size: 15px !important;
+        letter-spacing: 0;
+    }
+
+    #scene h2 {
+        font-size: 23px;
+    }
+
+    .definition,
+    .point-card {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .animation-panel svg {
+        max-height: 35vh;
+        max-height: 35dvh;
+    }
+
+    #controlBar {
+        gap: 4px;
+        padding: 5px;
+    }
+
+    #controlBar button {
+        font-size: 10px;
+        padding: 8px 5px;
+    }
+
+    .speed-control {
+        font-size: 10px;
+    }
+
+    .scene-counter {
+        font-size: 11px;
+        min-width: 45px;
+    }
+
+    .mineral-grid,
+    .card-grid {
+        grid-template-columns:
+            repeat(auto-fit, minmax(110px, 1fr));
+    }
+}
+
+/* TOUCH DEVICE OPTIMISATION */
+
+@media (pointer: coarse) {
+
+    #toolbar button {
+        min-height: 34px;
+    }
+
+    button {
+        touch-action: manipulation;
+    }
+
+    #inkCanvas.drawing {
+        touch-action: none;
+    }
+
+    #scene {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* ==========================================
+   Lumera 360 CHEMISTRY STUDIO V3.0
+   FINAL PREMIUM CLASSROOM INTERFACE
+========================================== */
+
+:root {
+    --background: #070e19;
+    --panel: #101b2c;
+    --panel-light: #1a2a40;
+    --border: #293e58;
+    --primary: #2563eb;
+    --accent: #38bdf8;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+}
+
+html, body {
+    height: 100%;
+    height: 100dvh;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* PREMIUM HEADER */
+
+#appHeader {
+    background: linear-gradient(
+        110deg,
+        #101d30,
+        #0a1423
+    );
+    border-bottom: 1px solid #38bdf833;
+    box-shadow: 0 4px 20px #0003;
+}
+
+.brand h1 {
+    font-weight: 900;
+    letter-spacing: 1.8px;
+}
+
+.brand-subtitle {
+    color: #7dd3fc;
+}
+
+.header-actions button {
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+/* PROFESSIONAL BUTTONS */
+
+button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+button:hover:not(:disabled) {
+    border-color: #38bdf8;
+}
+
+button.active,
+.primary-btn {
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+    box-shadow: 0 3px 12px #2563eb25;
+}
+
+button:disabled {
+    box-shadow: none;
+}
+
+/* WORKSPACE */
+
+#workspace {
+    position: relative;
+    min-height: 0;
+    padding: 8px;
+    gap: 8px;
+}
+
+/* TOPIC NAVIGATION */
+
+#sidebar {
+    border-radius: 12px;
+    background: linear-gradient(
+        180deg,
+        #142238,
+        #0c1727
+    );
+}
+
+#topicList {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+}
+
+#topicList button {
+    border-radius: 8px;
+    border-color: #ffffff0d;
+    background: #ffffff05;
+}
+
+#topicList button:hover {
+    background: #38bdf812;
+}
+
+#topicList button.active {
+    background: linear-gradient(
+        110deg,
+        #2563eb,
+        #1e40af
+    );
+    border-color: #60a5fa;
+}
+
+/* MAIN TEACHING STAGE */
+
+#stage {
+    border-radius: 14px;
+    background: radial-gradient(
+        ellipse at 50% 35%,
+        #172d44,
+        #0b1524 75%
+    );
+}
+
+#sceneHeader {
+    background: #ffffff03;
+    gap: 10px;
+    align-items: center;
+}
+
+#sectionLabel {
+    color: #7dd3fc;
+    font-weight: 700;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#pageLabel {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+#scene {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+    overscroll-behavior: contain;
+}
+
+#scene h2 {
+    letter-spacing: -.5px;
+    color: #f8fafc;
+}
+
+#scene h3 {
+    line-height: 1.3;
+}
+
+/* LARGE SCIENTIFIC ANIMATIONS */
+
+.animation-panel {
+    width: 100%;
+    max-width: 1400px;
+    padding: 6px;
+    background: #091423;
+    border: 1px solid #38bdf833;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #0002;
+}
+
+.animation-panel svg {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto;
+    max-height: 46vh !important;
+    max-height: 46dvh !important;
+    object-fit: contain;
+}
+
+/* LESSON CONTENT */
+
+.definition {
+    background: linear-gradient(
+        110deg,
+        #172d43,
+        #122238
+    );
+    border-left: 4px solid #38bdf8;
+    border-radius: 10px;
+}
+
+.point-card {
+    background: #15263b;
+    border-left: 3px solid #38bdf8;
+}
+
+.equation {
+    background: #0b201e;
+    border-color: #4ade8044;
+    color: #a7f3d0;
+}
+
+.reveal-button,
+#beginBtn {
+    border-radius: 9px;
+    background: linear-gradient(
+        135deg,
+        #0284c7,
+        #075985
+    );
+    font-weight: 700;
+}
+
+/* MINERAL PHOTOGRAPHS */
+
+.mineral-card {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.mineral-card img {
+    max-height: 24vh;
+    max-height: 24dvh;
+    object-fit: contain;
+}
+
+.mineral-card h3 {
+    overflow-wrap: anywhere;
+}
+
+/* PROFESSIONAL WHITEBOARD TOOLBAR */
+
+#toolbar {
+    background: linear-gradient(
+        180deg,
+        #142238,
+        #0d1726
+    );
+    border-radius: 12px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+}
+
+#toolbar > * {
+    flex-shrink: 0;
+}
+
+#toolbar button {
+    transition:
+        background .15s,
+        border-color .15s;
+}
+
+#toolbar .tool-btn.active {
+    background: #075985;
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+.tool-heading {
+    color: #7dd3fc;
+    font-weight: 800;
+}
+
+#penColor {
+    cursor: pointer;
+}
+
+#penWidth {
+    accent-color: #38bdf8;
+    cursor: pointer;
+}
+
+#toolbar .colour-dot {
+    border: 2px solid #ffffff25;
+}
+
+#toolbar .colour-dot:hover {
+    border-color: #ffffff;
+}
+
+#inkCanvas.drawing {
+    touch-action: none;
+    user-select: none;
+}
+
+/* BOTTOM TEACHING CONTROLS */
+
+#controlBar {
+    background: linear-gradient(
+        90deg,
+        #101d30,
+        #0b1524
+    );
+    border-top: 1px solid #38bdf833;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+#controlBar button {
+    white-space: nowrap;
+}
+
+.navigation-controls {
+    flex-wrap: wrap;
+}
+
+#playBtn {
+    color: #86efac;
+}
+
+#pauseBtn {
+    color: #fde68a;
+}
+
+#resetBtn {
+    color: #bae6fd;
+}
+
+#nextBtn {
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+}
+
+.scene-counter {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+}
+
+#progressTrack {
+    height: 4px;
+    flex-shrink: 0;
+}
+
+#lessonProgress {
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #38bdf8,
+        #4ade80
+    );
+}
+
+/* MAXIMUM CLASSROOM VIEW */
+
+body.classroom-mode #sidebar {
+    display: none;
+}
+
+body.classroom-mode #workspace {
+    padding: 4px;
+    gap: 5px;
+}
+
+body.classroom-mode #scene {
+    padding: 10px 16px;
+}
+
+body.classroom-mode .animation-panel {
+    max-width: 1600px;
+}
+
+body.classroom-mode .animation-panel svg {
+    max-height: 56vh !important;
+    max-height: 56dvh !important;
+}
+
+body.classroom-mode #stage {
+    border-color: #38bdf855;
+}
+
+/* TABLET LANDSCAPE */
+
+@media (min-width: 761px)
+       and (max-width: 1100px) {
+
+    #sidebar {
+        width: 165px;
+    }
+
+    #toolbar {
+        width: 100px;
+    }
+
+    #scene {
+        padding: 10px;
+    }
+
+    #scene h2 {
+        font-size: 27px;
+    }
+
+    .animation-panel svg {
+        max-height: 43dvh !important;
+    }
+
+}
+
+/* TABLET PORTRAIT AND MOBILE */
+
+@media (max-width: 760px) {
+
+    #workspace {
+        padding: 4px;
+        gap: 4px;
+    }
+
+    #sidebar {
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        left: 4px;
+        width: min(270px, 85vw);
+        z-index: 50;
+        box-shadow: 0 10px 40px #000a;
+    }
+
+    #toolbar {
+        width: 82px;
+        padding: 4px;
+        gap: 4px;
+    }
+
+    #toolbar button {
+        font-size: 10px;
+        min-height: 34px;
+        padding: 5px 2px;
+    }
+
+    #scene {
+        padding: 8px;
+        gap: 9px;
+    }
+
+    #scene h2 {
+        font-size: clamp(20px, 4vw, 28px);
+    }
+
+    .animation-panel {
+        padding: 2px;
+    }
+
+    .animation-panel svg {
+        max-height: 38dvh !important;
+    }
+
+    .mineral-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr))
+            !important;
+    }
+
+    .mineral-card img {
+        height: 110px !important;
+    }
+
+    #controlBar {
+        gap: 5px;
+        justify-content: center;
+    }
+
+    #controlBar button {
+        padding: 8px 6px;
+        font-size: 10px;
+    }
+
+    .navigation-controls {
+        justify-content: center;
+    }
+
+    .equation {
+        font-size: 18px;
+    }
+
+    .definition,
+    .point-card {
+        font-size: 16px;
+    }
+
+}
+
+/* TOUCHSCREEN CONTROLS */
+
+@media (pointer: coarse) {
+
+    .header-actions button,
+    #controlBar button {
+        min-height: 40px;
+    }
+
+    #toolbar button {
+        min-height: 36px;
+    }
+
+    #toolbar .colour-dot {
+        min-height: 24px;
+    }
+
+    #topicList button {
+        min-height: 42px;
+    }
+
+    .reveal-button {
+        min-height: 44px;
+    }
+
+    input[type="range"] {
+        min-height: 24px;
+    }
+
+}
+
+/* SHORT LANDSCAPE SCREENS */
+
+@media (max-height: 650px) {
+
+    #scene {
+        gap: 6px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .animation-panel svg {
+        max-height: 36dvh !important;
+    }
+
+    body.classroom-mode .animation-panel svg {
+        max-height: 44dvh !important;
+    }
+
+    #scene h2 {
+        margin: 4px 0;
+    }
+
+    .definition {
+        padding: 8px 12px;
+    }
+
+}
+
+/* END OF V3.0 INTERFACE */
+
+/* REDOX REACTIONS TITLE FIX */
+
+#scene {
+    container-type: inline-size;
+    overflow-x: hidden;
+}
+
+#scene .intro-screen {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+#scene .metal-title {
+    font-size: clamp(18px, 6vw, 80px) !important;
+    font-size: clamp(18px, 6.4cqw, 80px) !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.2 !important;
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    margin: 20px auto !important;
+}
+
+#scene .intro-subtitle {
+    font-size: clamp(14px, 2vw, 24px);
+    text-align: center;
+}
+
+/* REDOX REACTIONS DISPLAY UPGRADE */
+
+#sidebar h2 {
+    font-size: clamp(11px, 1.1vw, 18px) !important;
+    letter-spacing: 0.04em !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    line-height: 1.4;
+}
+
+#scene .animation-panel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+#scene .animation-panel svg {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 1100px !important;
+    max-height: 440px !important;
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+
+    #sidebar h2 {
+        font-size: 15px !important;
+    }
+
+    #scene .animation-panel {
+        padding: 5px;
+    }
+
+    #scene .animation-panel svg {
+        max-height: 320px !important;
+    }
+}
+
+/* SMART ANIMATION HEIGHT */
+
+#scene .animation-panel svg {
+    max-height: clamp(200px, 42vh, 380px) !important;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+}
+
+#scene .animation-panel {
+    flex-shrink: 0;
+}
+
+body:fullscreen #scene .animation-panel svg {
+    max-height: 48vh !important;
+}
+
+/* V5 responsive laboratory layout */
+#scene {overflow-anchor:none; min-width:0; overscroll-behavior:contain;}
+#scene > * {max-width:100%;min-width:0;}
+#scene .animation-panel {overflow:visible;min-width:0;}
+#scene .animation-panel select {max-width:100%;color:var(--text);background:var(--panel-light);border:1px solid var(--border);padding:9px;border-radius:7px;}
+#scene .animation-panel button {white-space:normal;max-width:100%;overflow-wrap:anywhere;}
+#scene .animation-panel input[type=range] {max-width:100%;accent-color:var(--accent);}
+#scene .animation-panel h2 {font-size:clamp(20px,3cqw,32px);overflow-wrap:anywhere;}
+#scene .animation-panel p {overflow-wrap:anywhere;}
+#scene .animation-panel table {max-width:100%;}
+@media(max-width:760px){#scene{padding:12px;gap:12px;} #scene .animation-panel{padding:6px;} #scene .animation-panel svg{max-height:36vh!important;} #scene .animation-panel button{min-height:40px;} #scene .animation-panel p{font-size:15px;} #sceneHeader{letter-spacing:.3px;gap:8px;} #sceneHeader #pageLabel{white-space:nowrap;} }
+/* Redox-specific visual laboratory. Classroom controls inherited from Electrochemistry. */
+#scene .rx-lab{width:100%;min-width:0;padding:clamp(10px,2vw,24px);border:1px solid #365267;border-radius:18px;background:linear-gradient(145deg,#102639,#091826);color:#edf8ff;display:grid;gap:14px;text-align:center;user-select:none;-webkit-user-select:none}
+.rx-kicker,.rx-mini,.rx-foot{font-size:12px;font-weight:700;letter-spacing:.09em;color:#a4d7dc}.rx-foot{font-size:10px;opacity:.7}.rx-board{padding:clamp(14px,3vw,32px);background:#152f43;border:1px solid #42687d;border-radius:16px;display:grid;gap:14px;min-width:0}.rx-equation{font-size:clamp(20px,3.1vw,38px);font-weight:650;line-height:1.5;color:#f2f8ff;overflow-wrap:anywhere;white-space:normal}.rx-note{font-size:clamp(15px,1.5vw,20px);line-height:1.55;color:#c4e5e8}.rx-options,.rx-controls,.rx-step-track{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}.rx-lab button{background:#1b3b52!important;color:#eef9ff!important;border:1px solid #567a8d!important;border-radius:9px!important;padding:10px 14px!important;cursor:pointer;font-size:clamp(13px,1.3vw,17px)!important}.rx-lab button:hover,.rx-lab .rx-selected{background:#176a70!important;border-color:#82e4d9!important}.rx-lab button:disabled{opacity:.5;cursor:default}.rx-lab button:focus-visible{outline:3px solid #ffdf87;outline-offset:2px}.rx-inputs,.rx-rule-grid,.rx-life{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px}.rx-inputs label,.rx-controls label{display:grid;gap:8px;color:#d4edf2;font-size:15px}.rx-inputs input,.rx-inputs select{width:100%;min-width:0;padding:10px;background:#19374d;color:#effaff;border:1px solid #50768a;border-radius:8px;font:inherit}.rx-controls label{flex:1 1 180px}.rx-controls input[type=range]{width:100%;accent-color:#65dfd2}.rx-rule{display:grid;gap:8px;text-align:center;align-content:center;min-height:114px}.rx-rule strong,.rx-rule b{font-size:24px;color:#ffe0a0}.rx-rule small{color:#b2cfd9}.rx-atomrow{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.rx-atomrow span{display:grid;place-items:center;width:65px;height:65px;background:radial-gradient(circle at 30% 20%,#3e85a5,#19364e);border:1px solid #a3dfe9;border-radius:50%;font-size:23px;font-weight:bold}.rx-quiz-options{display:grid;gap:9px;margin:12px 0}.rx-life>div{background:#1b374b;border:1px solid #47687a;border-radius:14px;padding:18px}.rx-life span{display:block;font-size:38px;color:#ffcb86;font-weight:700}.rx-life h3{font-size:20px!important;color:#f4fbff!important;margin:6px 0}.rx-life p{font-size:15px;color:#c5e3ea}.rx-lab [hidden]{display:none!important}#scene .rx-lab svg{width:100%;height:auto;max-height:44vh;display:block;margin:auto;overflow:visible}.rx-lab h3{color:#effaff!important}.rx-lab *{box-sizing:border-box}body:not(.blank-board) #sceneContainer:has(#inkCanvas[style*="pointer-events: auto"]){user-select:none;-webkit-user-select:none}@media(max-width:760px){#scene .rx-lab{padding:9px;gap:10px}.rx-equation{font-size:20px}.rx-kicker{font-size:10px}.rx-controls button{flex:1 1 auto}.rx-atomrow span{width:49px;height:49px;font-size:18px}}

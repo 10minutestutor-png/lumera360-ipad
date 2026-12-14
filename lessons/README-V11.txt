@@ -1,0 +1,1 @@
+Class 12: ten NCERT-aligned original revision modules, chapter-level interactive models and practice questions. Not exhaustive textbook reproduction. Existing class files preserved. Upload all files to existing GitHub Pages repository.

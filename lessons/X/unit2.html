@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Lumera 360 V52 — Chemical Reactions of Organic Compounds | Class 10</title>
+
+    <link rel="stylesheet" href="premium52/style.css?v=52">
+
+<link rel="icon" type="image/png" href="../assets/lumera-favicon.png"><style>.lumera-symbol{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:9px;padding:3px;vertical-align:middle;flex-shrink:0;display:inline-block}.lumera-inline{display:inline-flex;align-items:center;gap:9px;vertical-align:middle;color:inherit}.lumera-tagline{font-size:11px;color:#e9ad36;letter-spacing:.02em}header .lumera-symbol{max-width:42px}header .lumera-inline{margin-inline-end:8px}</style><link rel="stylesheet" href="../assets/premium38.css">
+
+<link rel="stylesheet" href="../assets/mobile-v4.css"><script>document.documentElement.classList.add("lum-pending");document.addEventListener("DOMContentLoaded",()=>document.documentElement.classList.remove("lum-pending"),{once:true});</script><script>if(location.search.includes("theme=light"))document.documentElement.classList.add("app-light");</script><link rel="stylesheet" href="../assets/app-theme.css"><script>window.LUMERA_PWA_HOME="../../index.html";</script><script src="../../lesson-pwa.js"></script><link rel="stylesheet" href="../../lesson-ipad.css"></head>
+
+<body class="lum-mobile lum-studio">
+
+    <!-- TOP HEADER -->
+
+    <header id="appHeader">
+
+        <div class="brand">
+
+            <h1><img class="lumera-symbol" src="../assets/lumera-symbol.png" alt="Lumera 360 logo" width="42" height="42"> Lumera 360</h1>
+
+            <div class="brand-subtitle">
+                INTERACTIVE CHEMISTRY STUDIO
+            </div>
+
+        </div>
+
+        
+<div class="header-actions">
+
+    <button type="button"
+        onclick="window.location.href='../../index.html'">
+    ← Class 10
+</button>
+
+    <button id="menuBtn">
+        ☰ Topics
+    </button>
+
+    <button id="classroomBtn">
+        Classroom Mode
+    </button>
+
+    <button id="toggleToolsBtn"
+            aria-expanded="true">
+        ✎ Hide Tools
+    </button>
+
+    <button id="fullscreenBtn">
+        ⛶ Full Screen
+    </button>
+
+</div>
+
+
+    </header>
+
+
+    <!-- MAIN APPLICATION -->
+
+    <main id="workspace">
+
+        <!-- CHAPTER NAVIGATION -->
+
+        <aside id="sidebar">
+
+            <div class="chapter-label">
+                CLASS X • UNIT 02
+            </div>
+
+            <h2>CHEMICAL REACTIONS OF ORGANIC COMPOUNDS</h2>
+
+            <input
+                type="search"
+                id="topicSearch"
+                placeholder="Search topics..."
+                autocomplete="off">
+
+            <div id="topicList"></div>
+
+            <div class="sidebar-footer">
+                SCERT KERALA
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN TEACHING AREA -->
+
+        <section id="stage">
+
+            <div id="sceneHeader">
+
+                <span id="sectionLabel">
+                    UNIT 01
+                </span>
+
+                <span id="pageLabel">
+                    SCERT p. 7
+                </span>
+
+            </div>
+
+            <div id="sceneContainer">
+
+                <div id="scene">
+
+                    <div class="intro-screen">
+
+                        <div class="eyebrow">
+                            Lumera 360 • CHEMISTRY
+                        </div>
+
+                        <h1 class="metal-title">
+                            CHEMICAL REACTIONS OF ORGANIC COMPOUNDS
+                        </h1>
+
+                        <p class="intro-subtitle">
+                            The chemistry of electron transfer
+                        </p>
+
+                        <button id="beginBtn">
+                            Begin Exploration →
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- HANDWRITING LAYER -->
+
+                <canvas id="inkCanvas"></canvas>
+
+                <!-- LASER POINTER -->
+
+                <div id="laserPointer"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TEACHER TOOLBAR -->
+
+        <aside id="toolbar">
+
+            <div class="tool-heading">
+                TEACHING TOOLS
+            </div>
+
+            <button
+                id="pointerBtn"
+                class="tool-btn active"
+                data-tool="pointer">
+
+                ↖ Pointer
+
+            </button>
+
+            <button
+                id="penBtn"
+                class="tool-btn"
+                data-tool="pen">
+
+                ✎ Pen
+
+            </button>
+
+            <button
+                id="highlightBtn"
+                class="tool-btn"
+                data-tool="highlight">
+
+                Highlight
+
+            </button>
+
+            <button
+                id="eraserBtn"
+                class="tool-btn"
+                data-tool="eraser">
+
+                Eraser
+
+            </button>
+
+            <button
+                id="laserBtn"
+                class="tool-btn"
+                data-tool="laser">
+
+                ● Laser
+
+            </button>
+
+
+            <!-- PEN COLOURS -->
+
+            <label for="penColor">
+                PEN COLOUR
+            </label>
+
+            <input
+                type="color"
+                id="penColor"
+                value="#ffffff">
+
+            <div class="colour-palette">
+
+                <button
+                    class="colour-dot"
+                    data-color="#ffffff"
+                    style="background:#ffffff"
+                    aria-label="White">
+                </button>
+
+                <button
+                    class="colour-dot"
+                    data-color="#facc15"
+                    style="background:#facc15"
+                    aria-label="Yellow">
+                </button>
+
+                <button
+                    class="colour-dot"
+                    data-color="#ef4444"
+                    style="background:#ef4444"
+                    aria-label="Red">
+                </button>
+
+                <button
+                    class="colour-dot"
+                    data-color="#4ade80"
+                    style="background:#4ade80"
+                    aria-label="Green">
+                </button>
+
+                <button
+                    class="colour-dot"
+                    data-color="#38bdf8"
+                    style="background:#38bdf8"
+                    aria-label="Blue">
+                </button>
+
+                <button
+                    class="colour-dot"
+                    data-color="#e879f9"
+                    style="background:#e879f9"
+                    aria-label="Purple">
+                </button>
+
+            </div>
+
+
+            <!-- PEN THICKNESS -->
+
+            <label for="penWidth">
+                THICKNESS
+            </label>
+
+            <input
+                type="range"
+                id="penWidth"
+                min="1"
+                max="30"
+                value="4">
+
+            <div class="tool-divider"></div>
+
+
+            <!-- DRAWING CONTROLS -->
+
+            <button id="undoBtn">
+                ↶ Undo
+            </button>
+
+            <button id="redoBtn">
+                ↷ Redo
+            </button>
+
+            <button id="clearBtn">
+                Clear Ink
+            </button>
+
+            <button id="saveBtn">
+                Save Ink
+            </button>
+
+            <button id="blankBtn">
+                Blank Board
+            </button>
+
+            <button id="restoreBtn">
+                Return to Lesson
+            </button>
+
+        </aside>
+
+    </main>
+
+
+    <!-- ANIMATION AND LESSON CONTROLS -->
+
+    <footer id="controlBar">
+
+        <div class="navigation-controls">
+
+            <button id="prevBtn">
+                ◀ Previous
+            </button>
+
+            <button id="playBtn">
+                ▶ Play
+            </button>
+
+            <button id="pauseBtn">
+                Ⅱ Pause
+            </button>
+
+            <button id="resetBtn">
+                ↻ Reset
+            </button>
+
+        </div>
+
+        <div class="speed-control">
+
+            <label for="animationSpeed">
+                Speed
+            </label>
+
+            <select id="animationSpeed">
+
+                <option value="0.5">0.5×</option>
+
+                <option value="1" selected>1×</option>
+
+                <option value="1.5">1.5×</option>
+
+                <option value="2">2×</option>
+
+            </select>
+
+        </div>
+
+        <div class="scene-counter">
+
+            <span id="sceneNumber">01</span>
+
+            /
+
+            <span id="totalScenes">40</span>
+
+        </div>
+
+        <button id="nextBtn" class="primary-btn">
+            Next ▶
+        </button>
+
+    </footer>
+
+
+    <!-- LESSON PROGRESS -->
+
+    <div id="progressTrack">
+
+        <div id="lessonProgress"></div>
+
+    </div>
+
+
+    <!-- APPLICATION MODULES -->
+
+    <script src="../assets/mobile-v4.js"></script><script>document.documentElement.classList.remove("lum-pending")</script><script src="premium52/unit2.js?v=52"></script>
+
+    <script src="premium52/animations.js?v=52"></script>
+
+
+
+    <script src="premium52/visuals.js?v=52"></script>
+    <script src="premium52/whiteboard.js?v=52"></script>
+
+    <script src="premium52/script.js?v=52"></script>
+
+
+</body>
+
+</html>

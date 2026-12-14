@@ -1,0 +1,1 @@
+window.FIREBASE_CONFIG={"apiKey": "AIzaSyDVqsnSVHwOcApN46ukGbl_8o1HvVcEFyg", "authDomain": "lumera-360.firebaseapp.com", "projectId": "lumera-360", "storageBucket": "lumera-360.firebasestorage.app", "messagingSenderId": "3144599241", "appId": "1:3144599241:web:535d81525ac84ce93b6f18", "measurementId": "G-WSV0N8LTX2"};

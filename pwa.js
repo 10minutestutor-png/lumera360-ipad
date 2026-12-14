@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline installation unavailable',e)),{once:true})}

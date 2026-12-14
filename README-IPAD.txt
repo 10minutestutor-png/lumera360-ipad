@@ -1,0 +1,7 @@
+LUMERA 360 — AURORA ELITE | iPad web app (V14)
+
+Deploy the contents of this folder to a NEW GitHub Pages repository lumera360-ipad. index.html must be in the repository root. Use GitHub Desktop to upload the whole folder including nested lessons, or git. Do not upload the ZIP itself. Enable Pages from main / (root). Expected address: https://10minutestutor-png.github.io/lumera360-ipad/
+
+Firebase: use the existing lumera-360 project. Keep the V12 rules. In Authentication > Settings > Authorized domains verify 10minutestutor-png.github.io is listed (already used by Admin Studio). Use the same user accounts. Google sign-in uses a browser popup; installed Safari web app behavior must be tested. Email/password is the fallback. No native iOS build or App Store submission.
+
+On iPad, open the deployed address in Safari. Tap Share > Add to Home Screen; enable Open as Web App if shown. Launch icon. Check email login, Google login, all lessons, profile photos, landscape, pen tools, and synchronization with Admin Studio. If fullscreen API is unsupported, the lesson offers an in-page focus mode. Apple Pencil uses the existing pointer-event drawing engine; actual hardware must be tested. The offline promotional shell is available after a successful online load and service worker installation. Lessons and authentication require internet; direct static lesson URLs are not server protected, even with the client-side session check. Never add credentials or private keys to repository. Existing Android and desktop website unchanged.

@@ -1,0 +1,127 @@
+html.app-light{color-scheme:light}html.app-light body,html.app-light #stage,html.app-light #scene,html.app-light #workspace,html.app-light #sceneContainer,html.app-light #appHeader,html.app-light #sidebar,html.app-light #toolbar,html.app-light .lum-dock,html.app-light .lum-sheet{background:#f4f8fc!important;color:#172b40!important}html.app-light #appHeader .brand h1,html.app-light #sidebar h2,html.app-light #sceneHeader{color:#172b40!important}html.app-light .lum-head button,html.app-light .lum-dock button{background:#e0edf5!important;color:#12354b!important}html.app-light .lum-dock .lum-next{background:#087ca7!important;color:white!important} @media(max-width:1100px){.lum-studio #appHeader .brand h1{font-size:15px!important}.lum-studio #appHeader .lum-head button{min-height:38px!important}.lum-studio #appHeader .brand-subtitle{display:none!important}}
+/* Keep dark visual panels readable even in light appearance. */
+/* V9: light chrome with high-contrast cinematic intro and original experiment colors. */
+html.app-light #scene .intro-screen,html.app-light #scene .intro-screen h1,html.app-light #scene .intro-screen h2,html.app-light #scene .intro-screen h3,html.app-light #scene .intro-screen .metal-title{color:#f4fbff!important;-webkit-text-fill-color:#f4fbff!important;text-shadow:none!important}
+html.app-light #scene .intro-screen p,html.app-light #scene .intro-screen .intro-subtitle{color:#d1e6f2!important;-webkit-text-fill-color:#d1e6f2!important}
+html.app-light #scene .intro-screen .eyebrow{color:#80ddff!important}
+html.app-light #sceneHeader #sectionLabel{color:#086b90!important}html.app-light .lum-dock .lum-count{color:#425e73!important}
+html.app-light.lum-mobile .lum-head button{border-color:#a4becb!important}
+/* V11 Android: consistent lesson chrome and readable cinematic title. Preserve simulation colors. */
+html #scene .intro-screen h1,html #scene .intro-screen .metal-title{color:#f4fbff!important;-webkit-text-fill-color:#f4fbff!important;background:none!important;text-shadow:0 2px 16px #58c4e52b!important;opacity:1!important}
+@media(max-width:1100px){.lum-studio #appHeader{padding:8px 10px!important}.lum-studio #workspace{padding:6px!important}.lum-studio #stage{border-radius:16px!important;overflow:hidden}.lum-studio .lum-dock{padding:8px 10px!important}.lum-mobile .lum-dock button,.lum-mobile .lum-head button{border-radius:12px!important}.lum-studio #scene .intro-screen{min-height:min(65dvh,580px)!important;padding:26px 16px!important}.lum-studio #scene .intro-screen h1{font-size:clamp(23px,6vw,34px)!important;line-height:1.18!important}.lum-studio #scene .intro-subtitle{font-size:15px!important;line-height:1.5!important}.lum-studio #scene h2{line-height:1.2!important}html.app-light .lum-studio #appHeader,html.app-light .lum-studio .lum-dock{background:#fff!important}html.app-light .lum-mobile .lum-head button{background:#e7f4f5!important;color:#125763!important}}
+
+/* V12: compact introductory screens; retain original simulation palettes. */
+@media(max-width:1100px){.lum-studio #scene .intro-screen{min-height:0!important;padding:38px 16px!important;gap:12px!important;border-radius:16px!important}.lum-studio #scene .intro-screen h1{margin:12px 0!important}.lum-studio #scene .intro-subtitle{margin:8px 0 15px!important}.lum-studio #scene .intro-screen button{margin:12px 0!important}.lum-studio #scene .intro-screen .eyebrow{margin:4px 0!important}.lum-studio #stage{border-radius:12px!important}.lum-studio #scene{padding:8px!important}.lum-studio.lum-tools #toolbar{max-height:52dvh!important;padding:9px!important;gap:5px!important}.lum-studio #toolbar button{min-height:36px!important}.lum-studio .lum-dock button{min-height:42px!important}}
+html.app-light #scene .intro-screen{background:radial-gradient(ellipse at 50% 25%,#d7f4f5,#f2f8fc 75%)!important;color:#15344a!important}html.app-light #scene .intro-screen h1,html.app-light #scene .intro-screen .metal-title{color:#15344a!important;-webkit-text-fill-color:#15344a!important;text-shadow:none!important}html.app-light #scene .intro-screen p,html.app-light #scene .intro-screen .intro-subtitle{color:#3a596e!important;-webkit-text-fill-color:#3a596e!important}html.app-light #scene .intro-screen .eyebrow{color:#087780!important}html.app-light .lum-studio #scene .intro-screen h2,html.app-light .lum-studio #scene .intro-screen h3{color:#15344a!important;-webkit-text-fill-color:#15344a!important}
+
+/* V12.1: lesson reading surfaces use explicit foreground/background pairs.
+   Keep the interactive experiments on their original cinematic palette. */
+html.app-light #scene .point-card,
+html.app-light #scene .definition {
+  background:#ffffff!important;
+  color:#172b40!important;
+  border-color:#c5dce8!important;
+  border-left:4px solid #087ca7!important;
+  -webkit-text-fill-color:currentColor!important;
+  text-shadow:none!important;
+}
+html.app-light #scene :is(.point-card,.definition) :is(p,span,li,em,b,strong) {
+  color:inherit!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+html.app-light #scene .definition strong{color:#086b90!important}
+html.app-light #scene .equation-list > .equation,
+html.app-light #scene > .equation{
+  background:#e8f6ef!important;color:#15583b!important;border-color:#a7d5ba!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+html.app-light #scene > .eyebrow{color:#086b90!important}
+html.app-light #scene > h2{color:#172b40!important}
+html.app-light #scene > .table-wrapper table{background:#fff!important;color:#172b40!important}
+html.app-light #scene > .table-wrapper th{background:#125a78!important;color:#fff!important}
+html.app-light #scene > .table-wrapper td{border-color:#c5dce8!important;color:#172b40!important}
+html.app-light #scene > .table-wrapper tr:nth-child(even){background:#edf5fa!important}
+html.app-light #scene > .table-wrapper tr:hover{background:#e1eff6!important}
+html.app-light #scene > button.reveal-button{color:#fff!important;background:#086b90!important}
+html.app-light #scene > button.reveal-button:disabled{background:#dbe8ef!important;color:#344e63!important;opacity:1!important}
+/* Simple NCERT lesson templates also require a paired light reading surface. */
+html.app-light body.lum-simple article,
+html.app-light body.lum-simple nav{background:#fff!important;color:#172b40!important;border-color:#c5dce8!important}
+html.app-light body.lum-simple :is(header,footer,.lum-head){background:#fff!important;color:#172b40!important}
+html.app-light body.lum-simple header a{color:#086b90!important}
+html.app-light body.lum-simple article > small{color:#425e73!important}
+html.app-light body.lum-simple article > #feedback{color:#086b90!important}
+/* V13 Aurora: polish the lesson shell, not the experiment artwork or teaching scripts. */
+@media(max-width:1100px){
+ .lum-studio #appHeader{background:#102236!important;border-bottom:1px solid #2a4257!important;box-shadow:none!important;padding:9px 9px!important}
+ .lum-studio #appHeader .brand h1{font-weight:800!important;letter-spacing:-.35px!important}
+ .lum-studio .lum-head button,.lum-studio .lum-dock button{background:#17364b!important;border:1px solid #345367!important;color:#eaf7ff!important;border-radius:12px!important;min-height:42px!important}
+ .lum-studio .lum-head button:first-child{min-width:36px!important}
+ .lum-studio #workspace{background:#081321!important;padding:7px!important}
+ .lum-studio #stage{border:1px solid #284156!important;border-radius:18px!important;box-shadow:none!important;background:#112337!important}
+ .lum-studio #sceneHeader{padding:10px 9px!important;background:#112337!important;border-bottom:1px solid #284156!important;font-size:10px!important;line-height:1.3!important}
+ .lum-studio #scene{padding:11px!important}
+ .lum-studio #scene > h2{font-size:clamp(23px,6vw,29px)!important;letter-spacing:-.55px!important;margin:12px 0 18px!important}
+ .lum-studio .lum-dock{background:#102236!important;padding:9px 10px!important;border-top:1px solid #2a4257!important}
+ .lum-studio .lum-dock .lum-next{background:linear-gradient(120deg,#086b87,#087f9c)!important;color:#fff!important;border-color:#087c9e!important}
+ .lum-studio .lum-dock .lum-count{font-weight:700!important;color:#b5cedd!important;font-variant-numeric:tabular-nums}
+ .lum-studio #scene .point-card,.lum-studio #scene .definition{border-radius:14px!important;padding:12px 14px!important;line-height:1.55!important}
+ .lum-studio #scene .intro-screen{border-radius:18px!important;background:radial-gradient(ellipse at 65% 25%,#17607355,transparent 67%),#102237!important;border:1px solid #335469!important;box-shadow:none!important}
+ .lum-studio .lum-sheet,.lum-studio.lum-topics #sidebar,.lum-studio.lum-tools #toolbar{border-radius:22px!important;box-shadow:0 0 0 100vmax #071421a8!important}
+ html.app-light .lum-studio #appHeader,html.app-light .lum-studio .lum-dock{background:#fff!important;border-color:#dce6ed!important}
+ html.app-light .lum-studio #workspace{background:#eef3f7!important}
+ html.app-light .lum-studio #stage,html.app-light .lum-studio #sceneHeader{background:#fff!important;border-color:#dce6ed!important}
+ html.app-light .lum-studio #scene,html.app-light .lum-studio #sceneContainer{background:#f7fafc!important}
+ html.app-light .lum-studio .lum-head button,html.app-light .lum-studio .lum-dock button{background:#e6f1f5!important;color:#15485b!important;border:1px solid #b9d2dd!important}
+ html.app-light .lum-studio .lum-dock .lum-next{background:linear-gradient(120deg,#086b87,#087f9c)!important;color:white!important;border-color:#087c9e!important}
+ html.app-light .lum-studio .lum-dock .lum-count{color:#425e73!important}
+ html.app-light .lum-studio #scene .intro-screen{background:radial-gradient(ellipse at 70% 20%,#d8f2f4,#f7fbfd 80%)!important;border:1px solid #c4dee7!important}
+}
+/* V14 — light reading surfaces + independently themed dark simulation panels.
+   Do not override SVG fills, canvas, inline scientific colour codes or feedback colours. */
+html.app-light #scene{color:#172b40!important;--reading-ink:#172b40;--reading-border:#c5dce8}
+html.app-light #scene > :is(h1,h2,h3,p),html.app-light #scene > .points-list{color:#172b40!important}
+html.app-light #scene :is(.point-card,.definition) :is(h1,h2,h3,h4,small,li){color:inherit!important}
+html.app-light #scene .animation-panel{background:#091929!important;color:#edf6ff!important;--text:#edf6ff;--muted:#abc3d4;--accent:#7dd3fc;--panel:#111d2e;--panel-light:#1c4055;--border:#375366;--background:#091929;color-scheme:dark}
+html.app-light #scene .animation-panel :is(#electroAssessmentLab,#extendedActivitiesLab){color:#edf6ff;background:#0c1e2e;border-radius:12px;padding:8px;min-width:0}
+html.app-light #scene .animation-panel table{color:#edf6ff;background:#111d2e}
+html.app-light #scene .animation-panel td{color:inherit;border-color:#375366}
+html.app-light #scene .animation-panel th{color:#fff;background:#1e40af}
+html.app-light #scene .animation-panel :is(input,select,button){color-scheme:dark}
+html.app-light #scene .animation-panel select{background:#1c4055;color:#edf6ff;border-color:#507486}
+html.app-light #scene :is(.mineral-card,.content-card,.reactivity-group,.metal-symbol):not(.animation-panel *){background:#fff!important;color:#173246!important;border-color:#c5dce8!important}
+html.app-light #scene .mineral-card small:not(.animation-panel *){color:#425e73!important}
+html.app-light #scene .mineral-card.correct:not(.animation-panel *){background:#e1f5e9!important;color:#145b37!important;border-color:#16834e!important}
+html.app-light #scene .mineral-card.incorrect:not(.animation-panel *){background:#fff2d8!important;color:#7c4a0a!important;border-color:#c8841e!important}
+html.app-light #scene .equation:not(.animation-panel *){background:#e8f6ef!important;color:#15583b!important;border-color:#a7d5ba!important}
+html.app-light #scene :is(table,tbody,tr,td):not(.animation-panel *){color:#172b40!important}
+html.app-light #scene table:not(.animation-panel *){background:#fff!important}
+html.app-light #scene tr:not(.animation-panel *){background:transparent!important}
+html.app-light #scene tr:nth-child(even):not(.animation-panel *){background:#edf5fa!important}
+html.app-light #scene th:not(.animation-panel *){background:#125a78!important;color:#fff!important}
+html.app-light #scene td:not(.animation-panel *){border-color:#c5dce8!important}
+html.app-light #scene button:not(.animation-panel *, .intro-screen *){color:#fff!important;background:#125a78!important;border-color:#307d9b!important}
+html.app-light #scene button:disabled:not(.animation-panel *){color:#344e63!important;background:#dbe8ef!important;opacity:1!important}
+html.app-light :is(#toolbar,#sidebar,.lum-sheet,#controlBar){--text:#173246;--muted:#425e73;--panel-light:#e3eef4;--border:#b9d2dd;--background:#fff;--accent:#086b90;color:#173246!important;background:#fff!important}
+html.app-light :is(#toolbar,#sidebar,.lum-sheet,#controlBar) button{color:#173246!important;background:#e3eef4!important;border-color:#b9d2dd!important}
+html.app-light :is(#toolbar,#sidebar,.lum-sheet,#controlBar) button.active,html.app-light #controlBar .primary-btn{background:#086b90!important;color:#fff!important}
+html.app-light :is(#topicSearch,.lum-sheet select,#animationSpeed){background:#fff!important;color:#173246!important;border-color:#b9d2dd!important}
+html.app-light :is(.tool-heading,.chapter-label,.sidebar-footer,.tool-label){color:#425e73!important}
+html.app-light body.lum-simple :is(article h1,article h2,article > p){color:#173246!important}
+html.app-light body.lum-simple #lab{background:#091929;color:#edf6ff;border-radius:14px;padding:8px;color-scheme:dark}
+html.app-light body.lum-simple :is(#nav,#choices,article) button:not(#lab *){background:#e6f1f5;color:#15485b;border-color:#b9d2dd}
+html.app-light body.lum-simple :is(#nav,#choices) button.active{background:#08758a;color:#fff}
+html.app-light body.lum-simple .lum-dock{background:#fff!important}
+/* Tighten chapter chrome without changing animation geometry. */
+@media(max-width:1100px){
+.lum-studio #scene > h2{margin:10px 0 13px!important;font-size:clamp(22px,5.7vw,28px)!important}
+.lum-studio #scene .intro-screen{height:auto!important;min-height:0!important;flex:0 0 auto!important;padding:30px 14px!important;margin:0 auto!important}
+.lum-studio #scene .intro-screen .metal-title{letter-spacing:.1px!important}
+.lum-studio #scene .animation-panel{padding:7px;border-radius:14px}
+.lum-studio #scene .point-card{font-size:clamp(15px,4.3vw,18px)!important}
+.lum-studio .lum-dock{gap:7px;padding:8px 10px!important}
+.lum-studio .lum-dock button{min-height:44px!important}
+.lum-studio .lum-dock .lum-count{border-radius:20px;padding:6px 9px;background:#8ac9e219}
+.lum-studio .lum-head button{min-height:44px!important}
+}
+@media(prefers-reduced-motion:reduce){.lum-head button,.lum-dock button,.point-card{transition:none!important}}
