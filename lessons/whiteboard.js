@@ -19,52 +19,6 @@ window.Whiteboard = (() => {
 
     let tool = "pointer";
 
-    // V40: suppress native text selection and long-press callouts only in ink mode.
-    const inkModeClass = "lumera-ink-mode";
-    const inkStyle = document.createElement("style");
-    inkStyle.textContent = `
-        body.lumera-ink-mode, body.lumera-ink-mode * {
-            -webkit-user-select: none !important;
-            user-select: none !important;
-            -webkit-touch-callout: none !important;
-        }
-        body.lumera-ink-mode input:not([type=range]):not([type=color]),
-        body.lumera-ink-mode textarea, body.lumera-ink-mode [contenteditable=true] {
-            -webkit-user-select: text !important; user-select: text !important;
-        }
-        body.lumera-ink-mode #inkCanvas,
-        body.lumera-ink-mode #drawingCanvas { touch-action: none !important; }
-    `;
-    document.head.appendChild(inkStyle);
-    function clearBrowserSelection() {
-        const selection = window.getSelection && window.getSelection();
-        if (selection && selection.rangeCount) selection.removeAllRanges();
-    }
-    function editableTarget(event) {
-        const t = event.target;
-        return t instanceof Element && !!t.closest('input,textarea,select,[contenteditable=true]');
-    }
-    function blockNativeInkGesture(event) {
-        if (tool === "pointer" || editableTarget(event)) return;
-        if (event.cancelable) event.preventDefault();
-        clearBrowserSelection();
-    }
-    ["selectstart", "contextmenu", "dragstart"].forEach(type => {
-        document.addEventListener(type, blockNativeInkGesture, {capture:true});
-    });
-    document.addEventListener("selectionchange", () => {
-        if (tool !== "pointer" && !document.activeElement?.matches('input,textarea,[contenteditable=true]')) {
-            clearBrowserSelection();
-        }
-    });
-    // Safari/iPadOS can start a long-press gesture even with pointer events.
-    ["touchstart", "touchmove", "touchend"].forEach(type => {
-        canvas.addEventListener(type, blockNativeInkGesture, {passive:false});
-    });
-    canvas.addEventListener("pointerdown", event => {
-        if (tool !== "pointer") clearBrowserSelection();
-    }, {capture:true});
-
     let drawing = false;
     let activePointer = null;
 
@@ -191,7 +145,15 @@ window.Whiteboard = (() => {
         ctx.restore();
     }
 
+    let pendingRedraw = 0;
+    function scheduleRedraw() {
+        if (!pendingRedraw) pendingRedraw = requestAnimationFrame(() => {
+            pendingRedraw = 0;
+            redraw();
+        });
+    }
     function redraw() {
+        if (pendingRedraw) { cancelAnimationFrame(pendingRedraw); pendingRedraw = 0; }
 
         ctx.clearRect(
             0, 0, canvas.width, canvas.height
@@ -224,11 +186,6 @@ window.Whiteboard = (() => {
         }
 
         tool = nextTool;
-        document.body.classList.toggle(inkModeClass, tool !== "pointer");
-        if (tool !== "pointer") {
-            if (document.activeElement?.blur) document.activeElement.blur();
-            clearBrowserSelection();
-        }
 
         document.querySelectorAll(".tool-btn")
             .forEach(button => {
@@ -352,7 +309,7 @@ window.Whiteboard = (() => {
 
         activePointer = event.pointerId;
 
-        canvas.setPointerCapture(event.pointerId);
+        try { canvas.setPointerCapture(event.pointerId); } catch (_) {}
 
         activeStroke = {
 
@@ -401,7 +358,7 @@ window.Whiteboard = (() => {
 
         });
 
-        redraw();
+        scheduleRedraw();
 
     });
 

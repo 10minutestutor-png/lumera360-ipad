@@ -27,3 +27,17 @@ body.ipad-focus.lum-studio #sidebar{display:none!important}
 @media(min-width:1101px){body.ipad-focus.lum-studio:not(.tools-hidden) #toolbar{display:flex!important}body.ipad-focus.lum-studio #toolbar{flex-shrink:0}}
 @media(max-width:1100px){body.ipad-focus.lum-studio.lum-tools #toolbar{display:grid!important}body.ipad-focus.lum-studio.lum-topics #sidebar{display:flex!important}.lum-studio .lum-dock{gap:8px!important}.lum-studio #appHeader .lum-head{gap:4px!important}.lum-studio #appHeader .lum-head button{padding-inline:9px!important}}
 body.ipad-focus.lum-simple #nav{display:none!important}body.ipad-focus.lum-simple.lum-topics #nav{display:block!important}body.ipad-focus.lum-simple .lesson{grid-template-columns:minmax(0,1fr)!important}
+
+/* V15.2: disable WebKit selection on lesson surfaces in every tablet layout. */
+#workspace,#workspace *,#sceneContainer,#sceneContainer *,#inkCanvas,#drawingCanvas {
+ -webkit-user-select:none!important;user-select:none!important;
+ -webkit-touch-callout:none!important;-webkit-user-drag:none!important;
+}
+#workspace input:not([type=range]):not([type=color]),#workspace textarea,#workspace [contenteditable=true] {
+ -webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important;
+}
+#inkCanvas.drawing,#drawingCanvas.drawing {pointer-events:auto!important;touch-action:none!important; -webkit-tap-highlight-color:transparent;}
+body.ipad-ink-active #sceneContainer {overflow:hidden!important;touch-action:none!important;overscroll-behavior:none!important;}
+body.ipad-ink-active #scene {overscroll-behavior:none!important;scroll-behavior:auto!important;touch-action:none!important;}
+body.ipad-ink-active #sceneContainer ::selection {background:transparent;}
+body.ipad-focus.lum-studio,body.ipad-native-full.lum-studio {overflow:hidden!important;}

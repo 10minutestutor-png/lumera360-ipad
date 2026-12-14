@@ -1,4 +1,4 @@
-/* V15.1: native fullscreen first; ordinary pen events remain with the original whiteboard. */
+/* V15.2: scoped Safari selection guard, stable fullscreen fallback and independent Magic Pen. */
 (()=>{
  const home=()=>location.replace(window.LUMERA_PWA_HOME);
  function check(){try{if(!navigator.onLine||sessionStorage.getItem('lumipad:access')!=='yes')home()}catch(e){home()}}
@@ -7,25 +7,65 @@
   const $=id=>document.getElementById(id),body=document.body,root=document.documentElement;
   const editable=e=>e.target instanceof Element&&!!e.target.closest('input,textarea,select,[contenteditable=true]');
   const work=$('workspace')||document.querySelector('main');
-  // No document-wide pointer, gesture or selectionchange interception.
-  const cancelSelection=e=>{if(!editable(e)&&e.cancelable)e.preventDefault()};
+  const ink=$('inkCanvas')||$('drawingCanvas'),container=$('sceneContainer');
+  const drawing=()=>!!ink?.classList.contains('drawing');
+  const selection=()=>window.getSelection?.();
+  const isEditable=node=>!!(node?.nodeType===1?node:node?.parentElement)?.closest('input,textarea,select,[contenteditable]:not([contenteditable=false])');
+  function clearSelection(force=false){
+   const sel=selection();if(!sel||sel.isCollapsed||!sel.rangeCount||isEditable(document.activeElement)||isEditable(sel.anchorNode)||isEditable(sel.focusNode))return;
+   const area=container||work;let overlaps=false;try{overlaps=!!area&&sel.getRangeAt(0).intersectsNode(area)}catch{}
+   if(force||overlaps)sel.removeAllRanges();
+  }
+  const cancelSelection=e=>{if(!editable(e)&&e.cancelable){e.preventDefault();clearSelection(drawing())}};
+  // Restrict selection and long-press handling to the lesson surface, not UI controls.
   for(const type of ['selectstart','dragstart','contextmenu'])work?.addEventListener(type,cancelSelection,{capture:true});
+  if(ink){
+   const shield=e=>{if(!drawing())return;if(e.cancelable)e.preventDefault();};
+   // iPad Safari can initiate native selection from touch events after pointerdown.
+   // No stopPropagation, no synthetic strokes, no document-wide touch interception.
+   for(const type of ['touchstart','touchmove','touchend'])ink.addEventListener(type,shield,{passive:false});
+   for(const type of ['selectstart','dragstart','contextmenu'])ink.addEventListener(type,cancelSelection,{capture:true});
+   ink.addEventListener('pointerdown',()=>{if(drawing())clearSelection(true)},{capture:true});
+   const syncInk=()=>{body.classList.toggle('ipad-ink-active',drawing());if(drawing())clearSelection(true)};
+   new MutationObserver(syncInk).observe(ink,{attributes:true,attributeFilter:['class']});syncInk();
+   document.addEventListener('selectionchange',()=>{if(drawing())clearSelection(true);else clearSelection(false)});
+  }
   const original=$('fullscreenBtn')||$('full');
   const fullElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
   const active=()=>!!fullElement()||body.classList.contains('ipad-focus');
   const head=document.querySelector('.lum-head');
-  let quick=null,busy=false;
+  let quick=null,busy=false,wanted=false,explicitExit=false;
+  const standalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
   const originalLabel=original?.textContent.trim()||'Full screen';
   function sync(){const native=!!fullElement();body.classList.toggle('ipad-native-full',native);if(native)body.classList.remove('ipad-focus');if(original){original.textContent=active()?'Exit full screen':originalLabel;original.setAttribute('aria-pressed',String(active()))}if(quick){quick.textContent=active()?'↙':'⛶';quick.title=active()?'Exit full screen':'Full screen';quick.setAttribute('aria-label',quick.title);quick.setAttribute('aria-pressed',String(active()))}}
-  async function toggle(){if(busy)return;busy=true;try{if(fullElement()){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document)}else if(body.classList.contains('ipad-focus'))body.classList.remove('ipad-focus');else{const request=root.requestFullscreen||root.webkitRequestFullscreen;try{if(!request)throw Error('unsupported');await request.call(root);if(!fullElement()){await new Promise(r=>setTimeout(r,100));if(!fullElement())body.classList.add('ipad-focus')}}catch{body.classList.add('ipad-focus')}}}finally{busy=false;sync()}}
+  async function toggle(){
+   if(busy)return;busy=true;
+   try{
+    if(active()){
+     wanted=false;explicitExit=true;body.classList.remove('ipad-focus');
+     if(fullElement()){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document)}
+    }else{
+     wanted=true;explicitExit=false;clearSelection(true);
+     // An installed PWA already has no Safari toolbar; avoid its native exit overlay.
+     if(standalone()){body.classList.add('ipad-focus');return}
+     const request=root.requestFullscreen||root.webkitRequestFullscreen;
+     try{if(!request)throw Error('unsupported');await request.call(root);if(!fullElement()){await new Promise(r=>setTimeout(r,100));if(!fullElement()&&wanted)body.classList.add('ipad-focus')}}catch{if(wanted)body.classList.add('ipad-focus')}
+    }
+   }finally{busy=false;sync()}
+  }
+  function onFullscreenChange(){
+   // Browser/OS may end native fullscreen. Do not request it again without a tap.
+   if(!fullElement()&&wanted&&!explicitExit)body.classList.add('ipad-focus');
+   sync();
+  }
   if(original){
    // Dedicated button in the existing compact header, no extra overlapping exit overlay.
    if(head){quick=document.createElement('button');quick.id='ipadFullQuick';quick.type='button';head.append(quick);quick.addEventListener('click',toggle)}
    original.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();toggle()},{capture:true});
-   document.addEventListener('keydown',e=>{if(editable(e)||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key.toLowerCase()==='f'){e.preventDefault();e.stopImmediatePropagation();toggle()}else if(e.key==='Escape'&&body.classList.contains('ipad-focus')){body.classList.remove('ipad-focus');sync()}},{capture:true});
-   for(const type of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(type,sync);sync();
+   document.addEventListener('keydown',e=>{if(editable(e)||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key.toLowerCase()==='f'){e.preventDefault();e.stopImmediatePropagation();toggle()}else if(e.key==='Escape'&&body.classList.contains('ipad-focus')){wanted=false;explicitExit=true;body.classList.remove('ipad-focus');sync()}},{capture:true});
+   for(const type of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(type,onFullscreenChange);sync();
   }
-  const ink=$('inkCanvas')||$('drawingCanvas'),container=$('sceneContainer'),magicButton=$('laserBtn')||document.querySelector('[data-tool=laser]');
+  const magicButton=$('laserBtn')||document.querySelector('[data-tool=laser]');
   if(!ink||!container||!magicButton)return;
   magicButton.textContent='✦ Magic Pen';magicButton.title='Temporary glowing ink';magicButton.setAttribute('aria-label','Magic Pen');
   const layer=document.createElement('canvas');layer.id='magicInkCanvas';layer.setAttribute('aria-hidden','true');container.append(layer);

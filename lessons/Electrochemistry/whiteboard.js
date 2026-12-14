@@ -144,7 +144,15 @@ window.Whiteboard = (() => {
         ctx.restore();
     }
 
+    let pendingRedraw = 0;
+    function scheduleRedraw() {
+        if (!pendingRedraw) pendingRedraw = requestAnimationFrame(() => {
+            pendingRedraw = 0;
+            redraw();
+        });
+    }
     function redraw() {
+        if (pendingRedraw) { cancelAnimationFrame(pendingRedraw); pendingRedraw = 0; }
 
         ctx.clearRect(
             0, 0, canvas.width, canvas.height
@@ -300,7 +308,7 @@ window.Whiteboard = (() => {
 
         activePointer = event.pointerId;
 
-        canvas.setPointerCapture(event.pointerId);
+        try { canvas.setPointerCapture(event.pointerId); } catch (_) {}
 
         activeStroke = {
 
@@ -349,7 +357,7 @@ window.Whiteboard = (() => {
 
         });
 
-        redraw();
+        scheduleRedraw();
 
     });
 
