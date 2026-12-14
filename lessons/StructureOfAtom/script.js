@@ -438,7 +438,7 @@ function revealNextPoint(scroll = true) {
 
     }
 
-    if (scroll) {
+    if (scroll && !document.body.classList.contains("ipad-focus") && !document.querySelector("#inkCanvas.drawing")) {
         card.scrollIntoView({
             behavior: "smooth",
             block: "nearest"
@@ -487,7 +487,7 @@ function revealNextEquation(scroll = true) {
 
     }
 
-    if (scroll) {
+    if (scroll && !document.body.classList.contains("ipad-focus") && !document.querySelector("#inkCanvas.drawing")) {
         card.scrollIntoView({
             behavior: "smooth",
             block: "nearest"
@@ -521,7 +521,7 @@ function revealAll() {
 
     }
     const last = $("equationList")?.lastElementChild || $("pointsList")?.lastElementChild;
-    last?.scrollIntoView({behavior:"smooth",block:"nearest"});
+    if (!document.body.classList.contains("ipad-focus") && !document.querySelector("#inkCanvas.drawing")) last?.scrollIntoView({behavior:"smooth",block:"nearest"});
 
 }
 
