@@ -407,7 +407,7 @@ window.Whiteboard = (() => {
 
     canvas.addEventListener(
         "lostpointercapture",
-        finishStroke
+        event => { if (event.pointerId === activePointer) finishStroke(); }
     );
 
     canvas.addEventListener("pointerleave", () => {

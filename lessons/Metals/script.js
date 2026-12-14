@@ -1022,7 +1022,7 @@ function revealNextPoint(scroll = true) {
 
     }
 
-    if (scroll && !document.body.classList.contains("ipad-focus") && !document.querySelector("#inkCanvas.drawing")) {
+    if (scroll && !(document.body.classList.contains("ipad-focus") || document.body.classList.contains("ipad-native-full")) && !document.querySelector("#inkCanvas.drawing")) {
         card.scrollIntoView({
             behavior: "smooth",
             block: "nearest"
@@ -1071,7 +1071,7 @@ function revealNextEquation(scroll = true) {
 
     }
 
-    if (scroll && !document.body.classList.contains("ipad-focus") && !document.querySelector("#inkCanvas.drawing")) {
+    if (scroll && !(document.body.classList.contains("ipad-focus") || document.body.classList.contains("ipad-native-full")) && !document.querySelector("#inkCanvas.drawing")) {
         card.scrollIntoView({
             behavior: "smooth",
             block: "nearest"
@@ -1569,12 +1569,12 @@ initialiseStudio();
             return;
         }
 
-        if (newHeight > previousHeight + 5 && !document.body.classList.contains("ipad-focus") && !document.querySelector("#inkCanvas.drawing")) {
+        if (newHeight > previousHeight + 5 && !(document.body.classList.contains("ipad-focus") || document.body.classList.contains("ipad-native-full")) && !document.querySelector("#inkCanvas.drawing")) {
 
             clearTimeout(scrollTimer);
 
             scrollTimer = setTimeout(() => {
-                if (document.body.classList.contains("ipad-focus") || document.querySelector("#inkCanvas.drawing")) return;
+                if ((document.body.classList.contains("ipad-focus") || document.body.classList.contains("ipad-native-full")) || document.querySelector("#inkCanvas.drawing")) return;
                 teachingArea.scrollTo({
                     top: teachingArea.scrollHeight,
                     behavior: "smooth"
