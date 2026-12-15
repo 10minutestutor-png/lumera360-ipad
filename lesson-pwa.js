@@ -1,4 +1,4 @@
-/* V15.2: scoped Safari selection guard, stable fullscreen fallback and independent Magic Pen. */
+/* V15.4: scoped Safari selection guard, stable fullscreen fallback and independent Magic Pen. */
 (()=>{
  const home=()=>location.replace(window.LUMERA_PWA_HOME);
  function check(){try{if(!navigator.onLine||sessionStorage.getItem('lumipad:access')!=='yes')home()}catch(e){home()}}
@@ -9,16 +9,12 @@
   const work=$('workspace')||document.querySelector('main');
   const ink=$('inkCanvas')||$('drawingCanvas'),container=$('sceneContainer');
   const drawing=()=>!!ink?.classList.contains('drawing');
-  // V15.3: scroll the lesson viewport only, never the outer Safari page.
-  // Observe actual pen contact without changing the whiteboard's event handling.
+  // V15.4: advance the inner lesson viewport after each reveal, including its controls.
+  // Drive scrollTop directly; WebKit smooth scrolling can be interrupted by layout/ink events.
   const scene=$('scene');
   const contacts=new Set();
-  let autoFrame=0, autoMoving=false, autoTimer=0;
-  function stopAutoScroll(){
-   if(autoFrame)cancelAnimationFrame(autoFrame);autoFrame=0;
-   if(autoMoving&&scene){scene.scrollTo({top:scene.scrollTop,left:scene.scrollLeft,behavior:'instant'});}
-   autoMoving=false;clearTimeout(autoTimer);
-  }
+  let autoFrame=0;
+  function stopAutoScroll(){if(autoFrame)cancelAnimationFrame(autoFrame);autoFrame=0;}
   function clearContact(e){contacts.delete(e.pointerId)}
   ink?.addEventListener('pointerdown',e=>{if(!drawing())return;contacts.add(e.pointerId);stopAutoScroll()},{capture:true,passive:true});
   for(const type of ['pointerup','pointercancel'])window.addEventListener(type,clearContact,{capture:true,passive:true});
@@ -26,23 +22,46 @@
   window.addEventListener('blur',()=>{contacts.clear();stopAutoScroll()});
   scene?.addEventListener('pointerdown',stopAutoScroll,{capture:true,passive:true});
   scene?.addEventListener('wheel',stopAutoScroll,{passive:true});
-  window.LumeraRevealScroll=(target)=>{
+  function destination(target,action){
+   const v=scene.getBoundingClientRect(),r=target.getBoundingClientRect();
+   const top=v.top+scene.clientTop, h=scene.clientHeight, margin=16;
+   if(h<=0)return scene.scrollTop;
+   // Keep the newly revealed item AND the next reveal action on screen.
+   let bottom=r.bottom;
+   if(action&&scene.contains(action)&&action.getClientRects().length){
+    const q=action.getBoundingClientRect();
+    if(q.bottom-r.top<=h-2*margin)bottom=Math.max(bottom,q.bottom);
+   }
+   const upper=r.top-top-margin;
+   const lower=bottom-top-(h-Math.max(margin,Math.round(h*.18)));
+   // Bring the action above the bottom edge even if the card alone is already visible.
+   let delta=Math.max(0,lower);
+   if(r.top<top+margin)delta=upper;
+   else if(r.height>h-2*margin)delta=upper;
+   else if(delta>upper)delta=Math.max(0,upper);
+   return Math.max(0,Math.min(scene.scrollHeight-h,scene.scrollTop+delta));
+  }
+  window.LumeraRevealScroll=(target,action)=>{
    if(!scene||!target||!scene.contains(target)||contacts.size)return;
    stopAutoScroll();
-   autoFrame=requestAnimationFrame(()=>{
-    autoFrame=0;if(contacts.size||!target.isConnected||!scene.contains(target))return;
-    const view=scene.getBoundingClientRect(), item=target.getBoundingClientRect();
-    const top=view.top+scene.clientTop, bottom=top+scene.clientHeight;
-    const margin=12;let delta=0;
-    // Keep the beginning visible for a note taller than the viewport.
-    if(item.height>scene.clientHeight-2*margin)delta=item.top-top-margin;
-    else if(item.bottom>bottom-margin)delta=item.bottom-bottom+margin;
-    else if(item.top<top+margin)delta=item.top-top-margin;
-    const y=Math.max(0,Math.min(scene.scrollHeight-scene.clientHeight,scene.scrollTop+delta));
-    if(Math.abs(y-scene.scrollTop)<1)return;
-    autoMoving=true;scene.scrollTo({top:y,behavior:'smooth'});
-    autoTimer=setTimeout(()=>{autoMoving=false},1000);
-   });
+   // Wait for layout and button-label changes before measuring.
+   autoFrame=requestAnimationFrame(()=>{autoFrame=requestAnimationFrame(()=>{
+    autoFrame=0;
+    if(contacts.size||!target.isConnected||!scene.contains(target))return;
+    const from=scene.scrollTop,to=destination(target,action);
+    if(Math.abs(to-from)<1)return;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){scene.scrollTop=to;return;}
+    const start=performance.now();
+    function move(now){
+     autoFrame=0;if(contacts.size||!target.isConnected||!scene.contains(target))return;
+     const t=Math.max(0,Math.min(1,(now-start)/260));
+     scene.scrollTop=from+(to-from)*(1-Math.pow(1-t,3));
+     if(t<1)autoFrame=requestAnimationFrame(move);
+     else scene.scrollTop=destination(target,action);
+    }
+    autoFrame=requestAnimationFrame(move);
+   })});
   };
   window.LumeraCancelRevealScroll=stopAutoScroll;
 

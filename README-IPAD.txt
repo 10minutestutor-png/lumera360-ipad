@@ -1,4 +1,4 @@
-LUMERA 360 — AURORA ELITE | iPad web app (V15.2 Classroom Stability)
+LUMERA 360 — AURORA ELITE | iPad web app (V15.4 Reveal Scroll Fix)
 
 Deploy the contents of this folder to your existing GitHub Pages repository lumera360-ipad. index.html must be in the repository root. Use GitHub Desktop to upload the whole folder including nested lessons, or git. Do not upload the ZIP itself. Enable Pages from main / (root). Expected address: https://10minutestutor-png.github.io/lumera360-ipad/
 
@@ -13,3 +13,5 @@ V15.2: Selection prevention is scoped to the classroom and active ink canvas. Pe
 
 V15.3 SMART REVEAL SCROLL
 Revealing a point, equation or all notes scrolls only the lesson's internal viewport, including fullscreen. An actual ink pointer contact cancels and blocks auto-scroll; the drawing engine, Safari selection guards, Magic Pen and fullscreen code are unchanged. Metals content growth no longer independently scrolls in response to animation mutations. No Firebase changes.
+
+V15.4: Direct inner-viewport scrolling after each reveal keeps the next reveal button visible where it fits. Actual pen contact cancels animation. Updated lesson script URLs and shell cache version. Test on iPad.

@@ -439,7 +439,7 @@ function revealNextPoint(scroll = true) {
 
     }
 
-    if (scroll) window.LumeraRevealScroll?.(card);
+    if (scroll) window.LumeraRevealScroll?.(card, button.disabled && $("revealEquationBtn") ? $("revealEquationBtn") : button);
 
 }
 
@@ -483,7 +483,7 @@ function revealNextEquation(scroll = true) {
 
     }
 
-    if (scroll) window.LumeraRevealScroll?.(card);
+    if (scroll) window.LumeraRevealScroll?.(card, button);
 
 }
 
@@ -512,7 +512,7 @@ function revealAll() {
 
     }
     const last = $("equationList")?.lastElementChild || $("pointsList")?.lastElementChild;
-    window.LumeraRevealScroll?.(last);
+    window.LumeraRevealScroll?.(last, $("equationList")?.lastElementChild ? $("revealEquationBtn") : $("revealPointBtn"));
 
 }
 
