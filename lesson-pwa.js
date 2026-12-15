@@ -9,6 +9,43 @@
   const work=$('workspace')||document.querySelector('main');
   const ink=$('inkCanvas')||$('drawingCanvas'),container=$('sceneContainer');
   const drawing=()=>!!ink?.classList.contains('drawing');
+  // V15.3: scroll the lesson viewport only, never the outer Safari page.
+  // Observe actual pen contact without changing the whiteboard's event handling.
+  const scene=$('scene');
+  const contacts=new Set();
+  let autoFrame=0, autoMoving=false, autoTimer=0;
+  function stopAutoScroll(){
+   if(autoFrame)cancelAnimationFrame(autoFrame);autoFrame=0;
+   if(autoMoving&&scene){scene.scrollTo({top:scene.scrollTop,left:scene.scrollLeft,behavior:'instant'});}
+   autoMoving=false;clearTimeout(autoTimer);
+  }
+  function clearContact(e){contacts.delete(e.pointerId)}
+  ink?.addEventListener('pointerdown',e=>{if(!drawing())return;contacts.add(e.pointerId);stopAutoScroll()},{capture:true,passive:true});
+  for(const type of ['pointerup','pointercancel'])window.addEventListener(type,clearContact,{capture:true,passive:true});
+  ink?.addEventListener('lostpointercapture',clearContact,{capture:true,passive:true});
+  window.addEventListener('blur',()=>{contacts.clear();stopAutoScroll()});
+  scene?.addEventListener('pointerdown',stopAutoScroll,{capture:true,passive:true});
+  scene?.addEventListener('wheel',stopAutoScroll,{passive:true});
+  window.LumeraRevealScroll=(target)=>{
+   if(!scene||!target||!scene.contains(target)||contacts.size)return;
+   stopAutoScroll();
+   autoFrame=requestAnimationFrame(()=>{
+    autoFrame=0;if(contacts.size||!target.isConnected||!scene.contains(target))return;
+    const view=scene.getBoundingClientRect(), item=target.getBoundingClientRect();
+    const top=view.top+scene.clientTop, bottom=top+scene.clientHeight;
+    const margin=12;let delta=0;
+    // Keep the beginning visible for a note taller than the viewport.
+    if(item.height>scene.clientHeight-2*margin)delta=item.top-top-margin;
+    else if(item.bottom>bottom-margin)delta=item.bottom-bottom+margin;
+    else if(item.top<top+margin)delta=item.top-top-margin;
+    const y=Math.max(0,Math.min(scene.scrollHeight-scene.clientHeight,scene.scrollTop+delta));
+    if(Math.abs(y-scene.scrollTop)<1)return;
+    autoMoving=true;scene.scrollTo({top:y,behavior:'smooth'});
+    autoTimer=setTimeout(()=>{autoMoving=false},1000);
+   });
+  };
+  window.LumeraCancelRevealScroll=stopAutoScroll;
+
   const selection=()=>window.getSelection?.();
   const isEditable=node=>!!(node?.nodeType===1?node:node?.parentElement)?.closest('input,textarea,select,[contenteditable]:not([contenteditable=false])');
   function clearSelection(force=false){

@@ -234,6 +234,7 @@ function renderScene() {
 
     }
 
+    window.LumeraCancelRevealScroll?.();
     scene.scrollTop = 0;
 
     playAnimations();
@@ -1022,12 +1023,7 @@ function revealNextPoint(scroll = true) {
 
     }
 
-    if (scroll && !(document.body.classList.contains("ipad-focus") || document.body.classList.contains("ipad-native-full")) && !document.querySelector("#inkCanvas.drawing")) {
-        card.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
-        });
-    }
+    if (scroll) window.LumeraRevealScroll?.(card);
 
 }
 
@@ -1071,12 +1067,7 @@ function revealNextEquation(scroll = true) {
 
     }
 
-    if (scroll && !(document.body.classList.contains("ipad-focus") || document.body.classList.contains("ipad-native-full")) && !document.querySelector("#inkCanvas.drawing")) {
-        card.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
-        });
-    }
+    if (scroll) window.LumeraRevealScroll?.(card);
 
 }
 
@@ -1104,6 +1095,9 @@ function revealAll() {
         }
 
     }
+
+    const last = $("equationList")?.lastElementChild || $("pointsList")?.lastElementChild;
+    window.LumeraRevealScroll?.(last);
 
 }
 
@@ -1532,72 +1526,8 @@ initialiseStudio();
 })();
 
 // ==========================================
-// V3.1 SMART AUTOMATIC LESSON SCROLLING
+// V15.3: explicit reveals control scrolling; animation mutations must not move the page.
 // ==========================================
-
-(() => {
-
-    const teachingArea =
-        document.getElementById("scene");
-
-    if (!teachingArea) return;
-
-    let scrollTimer;
-    let previousHeight = teachingArea.scrollHeight;
-
-    const observer = new MutationObserver(records => {
-
-        const newHeight = teachingArea.scrollHeight;
-
-        const newLesson = records.some(record =>
-            record.type === "childList" &&
-            record.target === teachingArea &&
-            record.removedNodes.length > 0
-        );
-
-        if (newLesson) {
-
-            clearTimeout(scrollTimer);
-
-            teachingArea.scrollTo({
-                top: 0,
-                behavior: "instant"
-            });
-
-            previousHeight = newHeight;
-
-            return;
-        }
-
-        if (newHeight > previousHeight + 5 && !(document.body.classList.contains("ipad-focus") || document.body.classList.contains("ipad-native-full")) && !document.querySelector("#inkCanvas.drawing")) {
-
-            clearTimeout(scrollTimer);
-
-            scrollTimer = setTimeout(() => {
-                if ((document.body.classList.contains("ipad-focus") || document.body.classList.contains("ipad-native-full")) || document.querySelector("#inkCanvas.drawing")) return;
-                teachingArea.scrollTo({
-                    top: teachingArea.scrollHeight,
-                    behavior: "smooth"
-                });
-
-            }, 150);
-
-        }
-
-        previousHeight = newHeight;
-
-    });
-
-    observer.observe(teachingArea, {
-
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["class", "style", "hidden"]
-
-    });
-
-})();
 
 // ==========================================
 // V3.1 HIDE / SHOW TOOLS - FIX

@@ -215,6 +215,7 @@ function renderScene() {
     }
 
     if(topic.animation === "equation") IXAnimations.updateEq(topic.examples[0]);
+    window.LumeraCancelRevealScroll?.();
     scene.scrollTo({top: 0, behavior: "instant"});
 
     playAnimations();
@@ -439,12 +440,7 @@ function revealNextPoint(scroll = true) {
 
     }
 
-    if (scroll && !(document.body.classList.contains("ipad-focus") || document.body.classList.contains("ipad-native-full")) && !document.querySelector("#inkCanvas.drawing")) {
-        card.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
-        });
-    }
+    if (scroll) window.LumeraRevealScroll?.(card);
 
 }
 
@@ -488,12 +484,7 @@ function revealNextEquation(scroll = true) {
 
     }
 
-    if (scroll && !(document.body.classList.contains("ipad-focus") || document.body.classList.contains("ipad-native-full")) && !document.querySelector("#inkCanvas.drawing")) {
-        card.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
-        });
-    }
+    if (scroll) window.LumeraRevealScroll?.(card);
 
 }
 
@@ -522,7 +513,7 @@ function revealAll() {
 
     }
     const last = $("equationList")?.lastElementChild || $("pointsList")?.lastElementChild;
-    if (!(document.body.classList.contains("ipad-focus") || document.body.classList.contains("ipad-native-full")) && !document.querySelector("#inkCanvas.drawing")) last?.scrollIntoView({behavior:"smooth",block:"nearest"});
+    window.LumeraRevealScroll?.(last);
 
 }
 
